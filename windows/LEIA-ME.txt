@@ -1,0 +1,24 @@
+﻿PAINEL OBD - HONDA FIT
+======================
+
+COMO USAR
+1. Plugue o adaptador ELM327 na porta OBD do carro e ligue a ignicao.
+2. No Windows, pareie o adaptador por Bluetooth (PIN 1234 ou 0000).
+   Em "Mais opcoes de Bluetooth > Portas COM", anote a porta de SAIDA (ex.: COM3).
+3. Abra "Painel OBD Honda Fit" (atalho da Area de Trabalho ou Menu Iniciar).
+4. Escolha a porta COM e clique em Conectar. Para ver sem o carro, use Demonstracao.
+5. Para encerrar, use o botao Sair no topo do painel.
+
+PASTAS
+- Programa:            %LOCALAPPDATA%\PainelOBD
+- Gravacoes (CSV):     Documentos\PainelOBD
+- Fotos de veiculos:   Documentos\PainelOBD\veiculos  (coloque PNGs com o nome do carro)
+
+DESINSTALAR
+Configuracoes do Windows > Aplicativos > Painel OBD Honda Fit > Desinstalar
+(ou Menu Iniciar > Painel OBD Honda Fit > Desinstalar).
+Suas gravacoes e fotos em Documentos\PainelOBD nao sao apagadas.
+
+SE ALGO DER ERRADO
+- Log da instalacao: %TEMP%\PainelOBD_instalacao.log
+- Log do programa:   %LOCALAPPDATA%\PainelOBD\obd_painel.log
