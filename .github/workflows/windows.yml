@@ -1,0 +1,50 @@
+name: Instalador Windows
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  instalador:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar o NSIS
+        run: sudo apt-get update && sudo apt-get install -y nsis
+
+      - name: Montar o pacote
+        run: |
+          mkdir -p build/app/wheels build/app/veiculos
+          cp python-v1/obd_dashboard.py python-v1/obd_core.py build/app/
+          cp python-v1/veiculos/*.png build/app/veiculos/
+          cp windows/painel_obd.ico windows/setup_python.ps1 windows/parar.ps1 windows/LEIA-ME.txt build/app/
+          cp windows/installer.nsi windows/installer.ico build/
+          python3 -m pip download pyserial==3.5 --no-deps -d build/app/wheels
+
+      - name: Compilar o instalador
+        run: |
+          if [ "$GITHUB_REF_TYPE" = "tag" ]; then VER="${GITHUB_REF_NAME#v}"; else VER="dev"; fi
+          cd build
+          makensis -V2 -DVER="$VER" installer.nsi
+          ls -la Instalar_Painel_OBD.exe
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Instalar_Painel_OBD
+          path: build/Instalar_Painel_OBD.exe
+
+      - name: Publicar na Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" build/Instalar_Painel_OBD.exe --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" build/Instalar_Painel_OBD.exe --title "Painel OBD $GITHUB_REF_NAME" --generate-notes
+          fi
